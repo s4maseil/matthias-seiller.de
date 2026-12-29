@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }} – Matthias Seiller</title>
+<meta name="description" content="{{ page.beschreibung | default: page.excerpt | strip_html | normalize_whitespace | truncate: 155 | escape }}">
+<meta name="author" content="Matthias Seiller">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/zeichen.svg" type="image/svg+xml">
+<script src="../assets/ansicht.js"></script>
+<link rel="stylesheet" href="../assets/stil.css">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Matthias Seiller">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ '/assets/vorschau.jpg' | absolute_url }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ page.title | jsonify }},
+  "datePublished": "{{ page.date | date: '%Y-%m-%d' }}",
+  "inLanguage": "de",
+  "url": "{{ page.url | absolute_url }}",
+  "author": { "@type": "Person", "@id": "{{ '/' | absolute_url }}#person", "name": "Matthias Seiller", "url": "{{ '/' | absolute_url }}" }
+}
+</script>
+</head>
+<body>
+<header class="seite kopf">
+  <nav aria-label="Seite">
+    <ul>
+      <li><a href="../index.html">Matthias Seiller</a></li>
+      <li><a href="./">Alle Notizen</a></li>
+    </ul>
+  </nav>
+</header>
+<main class="seite artikel zeile">
+  <div class="text">
+    <h1>{{ page.title | escape }}</h1>
+{{ content }}
+  </div>
+  {% assign monate = "Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember" | split: "," -%}
+  {% assign m = page.date | date: "%-m" | minus: 1 -%}
+  <p class="rand">{{ page.date | date: "%-d" }}. {{ monate[m] }} {{ page.date | date: "%Y" }}</p>
+</main>
+<footer class="seite">
+  <ul class="fuss schlicht">
+    <li><a href="../impressum.html">Impressum</a></li>
+    <li><a href="../datenschutz.html">Datenschutz</a></li>
+  </ul>
+</footer>
+</body>
+</html>

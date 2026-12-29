@@ -1,0 +1,246 @@
+/* matthias-seiller.de
+   Eine Schrift, eine Akzentfarbe, eine Randspalte für Quellen. */
+
+@font-face {
+  font-family: Vollkorn;
+  src: url(vollkorn.woff2) format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Vollkorn;
+  src: url(vollkorn-kursiv.woff2) format("woff2");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+/* Ersatz bis die Schrift geladen ist, auf gleiche Breite gebracht. */
+@font-face {
+  font-family: "Vollkorn Ersatz";
+  src: local("Georgia"), local("Gelasio"), local("Times New Roman");
+  size-adjust: 92%;
+  ascent-override: 103%;
+  descent-override: 48%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --papier: #fdfdfc;
+  --tinte: #1f232b;
+  --blau: #27408b;      /* Königsblau, wie Füllertinte */
+  --grau: #596070;
+  --linie: #d6dae1;
+  --strecke: #a9b0bd;   /* Höhenprofil am Seitenende */
+  --figur: #8b93a3;
+  --rand: 15rem;        /* Breite der Randspalte */
+  --luecke: 3.5rem;
+  color-scheme: light;
+}
+.dunkel {
+  --papier: #171b22;
+  --tinte: #e7e9ee;
+  --blau: #a9bcf7;
+  --grau: #a3abba;
+  --linie: #343b47;
+  --strecke: #596273;
+  --figur: #8e97a8;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  font-size: 106.25%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--tinte);
+  font: 400 1rem/1.58 Vollkorn, "Vollkorn Ersatz", Georgia, serif;
+  font-variant-numeric: lining-nums;   /* sonst sieht die 1 wie ein I aus */
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, figure, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+
+a {
+  color: var(--blau);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
+}
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--blau); outline-offset: 3px; border-radius: 1px; }
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--blau);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Grundraster: links der Text, rechts Quelle oder Zeitraum */
+.seite { width: min(57.5rem, 100% - 2.6rem); margin-inline: auto; }
+.zeile + .zeile { margin-top: 1.9rem; }
+.rand { color: var(--grau); font-size: .9rem; line-height: 1.42; text-wrap: balance; }
+
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Umschalter für die dunkle Ansicht, bündig mit dem rechten Rand */
+.ansicht {
+  position: absolute;
+  top: .5rem;
+  right: max(1.3rem, (100% - 57.5rem) / 2);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -12px;
+  color: var(--grau);
+}
+@media (hover: hover) { .ansicht:hover { color: var(--blau); } }
+.ansicht svg { width: 20px; height: 20px; }
+.dunkel .mond, :root:not(.dunkel) .sonne { display: none; }
+
+/* Rücklink auf den Unterseiten */
+.kopf { padding: 1.25rem 0 .5rem; }
+.kopf ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.kopf a { display: block; padding: .45rem 0; color: var(--grau); font-size: .97rem; text-decoration: none; }
+.kopf a:hover { color: var(--blau); }
+
+/* Überschriften */
+h1 {
+  font-size: clamp(1.95rem, 1.2rem + 3.6vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.012em;
+  text-wrap: balance;
+}
+h2 { font-size: 1.5rem; font-weight: 600; line-height: 1.2; letter-spacing: -.004em; }
+h3 { margin-bottom: .15rem; font-size: 1.14rem; font-weight: 650; line-height: 1.35; }
+p { max-width: 36rem; text-wrap: pretty; }
+p + p { margin-top: .8rem; }
+.gross { font-size: 1.32rem; line-height: 1.4; }
+.gross + p { margin-top: 1rem; }
+.kern { font-size: 1.62rem; line-height: 1.28; letter-spacing: -.006em; text-wrap: balance; }
+
+/* Einstieg: Name und Satz sind Knöpfe, deren Text sich umschreibt */
+.vorstellung { padding-block: 3.4rem 3.2rem; }
+.vorstellung button { color: inherit; letter-spacing: inherit; text-align: inherit; text-wrap: inherit; touch-action: manipulation; }
+.satz { max-width: none; margin-top: 1rem; font-size: 1.72rem; line-height: 1.3; letter-spacing: -.006em; text-wrap: balance; }
+.satz button { display: block; width: 100%; }
+.rest { visibility: hidden; }
+.schreibt .da::after {
+  content: "";
+  position: absolute;               /* ohne Breite, damit der Umbruch gleich bleibt */
+  width: max(2px, .055em);
+  height: .84em;
+  margin: .16em 0 0 .05em;
+  background: var(--blau);
+}
+.satz .schreibt .da::after { margin-top: .25em; }
+.portraet img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 18%; }
+.portraet figcaption, .bilder figcaption { margin-top: .5rem; color: var(--grau); font-size: .9rem; line-height: 1.42; text-wrap: balance; }
+
+/* Abschnitte */
+.abschnitt { padding-block: 1.7rem 2.9rem; border-top: 1px solid var(--linie); scroll-margin-top: .5rem; }
+.abschnitt > h2 { margin-bottom: 1.35rem; }
+.abschnitt > h3 { margin-top: 2.3rem; }
+.abschnitt > p + .liste { margin-top: 1rem; }
+
+/* Beiträge und Vita */
+.liste .zeile + .zeile { margin-top: .7rem; }
+.liste .rand { padding-top: .12rem; }
+.liste.weit .zeile + .zeile { margin-top: 1.2rem; }
+.liste strong { display: block; font-weight: 650; }
+details { margin-top: .9rem; }
+details + details { margin-top: .2rem; }
+summary {
+  display: flex;
+  align-items: baseline;
+  gap: .55rem;
+  width: fit-content;
+  min-height: 2.5rem;
+  padding: .4rem 0;
+  color: var(--blau);
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; width: .7em; }
+[open] > summary::before { content: "–"; }
+details > .liste { padding-block: .5rem .6rem; }
+
+.bilder { display: grid; gap: 1.6rem; padding-top: .6rem; }
+
+/* Seitenende: Die letzte Trennlinie bekommt Höhenmeter. */
+.strecke { position: relative; height: 122px; }
+#vita { padding-bottom: 1rem; }
+.strecke canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: manipulation; cursor: pointer; }
+.strecke canvas:focus { outline: 0; }
+.profil { position: absolute; left: 0; bottom: 0; width: 100%; height: 48px; overflow: visible; }
+.profil path { fill: none; stroke: var(--strecke); stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.laeufer { position: absolute; left: 12%; bottom: 26.6px; display: grid; place-items: end center; width: 48px; height: 48px; margin-left: -24px; color: var(--figur); }
+.laeufer svg { width: 24px; height: 29px; overflow: visible; }
+.laeufer:hover, .laeufer:focus-visible { color: var(--blau); }
+@media (prefers-reduced-motion: no-preference) {
+  .laeufer svg { transition: transform .18s; }
+  .laeufer:hover svg { transform: translateY(-7px); }
+}
+.stand { position: absolute; left: 0; top: 0; z-index: 1; max-width: calc(100% - 5rem); color: var(--grau); font-size: .9rem; line-height: 1.42; }
+.stand:has(button) { max-width: none; }
+.stand button { margin-left: .7rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+
+.fuss { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; padding-block: 1.1rem 2.4rem; font-size: .9rem; line-height: 1.45; }
+.fuss a { color: var(--grau); }
+.fuss a:hover { color: var(--blau); }
+.fuss.schlicht { margin-top: 1rem; border-top: 1px solid var(--linie); }
+
+/* Unterseiten */
+.artikel { padding-block: 1.6rem 2.8rem; }
+.artikel h1 { margin-bottom: 1.1rem; font-size: clamp(2rem, 1.5rem + 2vw, 2.7rem); }
+.artikel h2 { margin: 2rem 0 .5rem; font-size: 1.3rem; }
+.artikel h2:first-child { margin-top: 0; }
+.artikel h3 { margin-top: 1.4rem; }
+.artikel address { font-style: normal; }
+.artikel .text > :is(ul, ol) { max-width: 36rem; margin-top: .8rem; padding-left: 1.1rem; list-style: disc; }
+.artikel .text > ol { list-style: decimal; }
+.artikel li + li { margin-top: .3rem; }
+.artikel blockquote { margin: 1.2rem 0; padding-left: 1.1rem; border-left: 2px solid var(--linie); }
+.artikel .rand { padding-top: .25rem; }
+.offen { padding: .05em .3em; background: #fff1a8; color: #1f232b; }
+
+@media (max-width: 47.99rem) {
+  .liste .zeile + .zeile { margin-top: 1rem; }
+  .liste .rand { display: block; margin-top: .1rem; padding: 0; }
+  .vorstellung { padding-block: 2rem 2.3rem; }
+  .portraet { display: grid; grid-template-columns: 8.4rem 1fr; gap: .9rem; align-items: end; margin-top: 1.5rem; }
+  .portraet figcaption { max-width: 11rem; margin: 0; }
+  .satz { margin-top: .7rem; font-size: 1.4rem; }
+  .kern { font-size: 1.4rem; }
+  .bilder { max-width: 30rem; }
+  .artikel > .rand, .artikel .zeile > .rand { margin-top: 2.2rem; padding: 1.2rem 0 0; border: 0; border-top: 1px solid var(--linie); }
+}
+@media (min-width: 48rem) {
+  .zeile { display: grid; grid-template-columns: minmax(0, 1fr) var(--rand); column-gap: var(--luecke); }
+  .portraet { margin-top: .75rem; }
+  .bilder { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 48rem) and (max-width: 61rem) {
+  :root { --rand: 12.5rem; --luecke: 2.4rem; }
+}
+@media (min-width: 61.01rem) {
+  html { font-size: 115%; }
+}
+
+@media print {
+  .ansicht, .kopf, .strecke { display: none; }
+  .dunkel { --tinte: #1f232b; --blau: #27408b; --grau: #596070; --linie: #d6dae1; }
+  body { background: #fff; font-size: 10.5pt; }
+}

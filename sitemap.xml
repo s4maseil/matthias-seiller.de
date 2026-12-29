@@ -1,0 +1,13 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://matthias-seiller.de/</loc><lastmod>2026-12-29</lastmod></url>
+  {%- if site.posts.size > 0 %}
+  <url><loc>https://matthias-seiller.de/notizen/</loc><lastmod>{{ site.posts.first.date | date: "%Y-%m-%d" }}</lastmod></url>
+  {%- endif %}
+  {%- for notiz in site.posts %}
+  <url><loc>{{ notiz.url | absolute_url }}</loc><lastmod>{{ notiz.date | date: "%Y-%m-%d" }}</lastmod></url>
+  {%- endfor %}
+</urlset>

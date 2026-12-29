@@ -1,0 +1,45 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notizen – Matthias Seiller</title>
+<meta name="description" content="Kurze Notizen von Matthias Seiller zu KI, Lernen und Arbeit.">
+{% if site.posts.size == 0 %}<meta name="robots" content="noindex">{% endif %}
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="{{ '/notizen/' | absolute_url }}">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/zeichen.svg" type="image/svg+xml">
+<script src="../assets/ansicht.js"></script>
+<link rel="stylesheet" href="../assets/stil.css">
+</head>
+<body>
+<header class="seite kopf">
+  <nav aria-label="Seite">
+    <ul>
+      <li><a href="../index.html">Zurück zu Matthias Seiller</a></li>
+    </ul>
+  </nav>
+</header>
+<main class="seite artikel">
+  <h1>Notizen</h1>
+  {% assign monate = "Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember" | split: "," -%}
+  {% if site.posts.size == 0 %}<p>Hier steht noch nichts.</p>{% endif %}
+  <ul class="liste">
+    {%- for notiz in site.posts %}
+    {% assign m = notiz.date | date: "%-m" | minus: 1 -%}
+    <li class="zeile"><a href="{{ notiz.url | remove_first: '/notizen/' }}">{{ notiz.title | escape }}</a> <span class="rand">{{ notiz.date | date: "%-d" }}. {{ monate[m] }} {{ notiz.date | date: "%Y" }}</span></li>
+    {%- endfor %}
+  </ul>
+</main>
+<footer class="seite">
+  <ul class="fuss schlicht">
+    <li><a href="../impressum.html">Impressum</a></li>
+    <li><a href="../datenschutz.html">Datenschutz</a></li>
+  </ul>
+</footer>
+</body>
+</html>

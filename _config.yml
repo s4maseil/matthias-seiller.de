@@ -1,0 +1,12 @@
+# Nur für die Notizen. Alle übrigen Seiten sind fertiges HTML und werden unverändert ausgeliefert.
+title: Matthias Seiller
+url: https://matthias-seiller.de
+lang: de
+timezone: Europe/Berlin
+permalink: /notizen/:title.html
+exclude: [README.md]
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: notiz }
+kramdown:
+  smart_quotes: sbquo,rsquo,bdquo,ldquo
