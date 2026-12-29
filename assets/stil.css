@@ -145,7 +145,7 @@ p + p { margin-top: .8rem; }
   background: var(--blau);
 }
 .satz .schreibt .da::after { margin-top: .25em; }
-.portraet img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 18%; }
+.portraet img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 18%; border-radius: 50%; }
 .portraet figcaption, .bilder figcaption { margin-top: .5rem; color: var(--grau); font-size: .9rem; line-height: 1.42; text-wrap: balance; }
 
 /* Abschnitte */
@@ -220,7 +220,7 @@ details > .liste { padding-block: .5rem .6rem; }
   .liste .zeile + .zeile { margin-top: 1rem; }
   .liste .rand { display: block; margin-top: .1rem; padding: 0; }
   .vorstellung { padding-block: 2rem 2.3rem; }
-  .portraet { display: grid; grid-template-columns: 8.4rem 1fr; gap: .9rem; align-items: end; margin-top: 1.5rem; }
+  .portraet { display: grid; grid-template-columns: 8.4rem 1fr; gap: .9rem; align-items: center; margin-top: 1.5rem; }
   .portraet figcaption { max-width: 11rem; margin: 0; }
   .satz { margin-top: .7rem; font-size: 1.4rem; }
   .kern { font-size: 1.4rem; }
@@ -230,6 +230,7 @@ details > .liste { padding-block: .5rem .6rem; }
 @media (min-width: 48rem) {
   .zeile { display: grid; grid-template-columns: minmax(0, 1fr) var(--rand); column-gap: var(--luecke); }
   .portraet { margin-top: .75rem; }
+  .portraet figcaption { text-align: center; }
   .bilder { grid-template-columns: repeat(3, 1fr); }
 }
 @media (min-width: 48rem) and (max-width: 61rem) {
