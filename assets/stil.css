@@ -152,6 +152,7 @@ p + p { margin-top: .8rem; }
 .abschnitt { padding-block: 1.7rem 2.9rem; border-top: 1px solid var(--linie); scroll-margin-top: .5rem; }
 .abschnitt > h2 { margin-bottom: 1.35rem; }
 .abschnitt > h3 { margin-top: 2.3rem; }
+.abschnitt > h2 + h3 { margin-top: 0; }
 .abschnitt > p + .liste { margin-top: 1rem; }
 
 /* Beiträge und Vita */
