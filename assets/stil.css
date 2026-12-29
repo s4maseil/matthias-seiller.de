@@ -231,7 +231,9 @@ details > .liste { padding-block: .5rem .6rem; }
   .zeile { display: grid; grid-template-columns: minmax(0, 1fr) var(--rand); column-gap: var(--luecke); }
   .portraet { margin-top: .75rem; }
   .portraet figcaption { text-align: center; }
-  .bilder { grid-template-columns: repeat(3, 1fr); }
+  .bilder { grid-template-columns: repeat(6, 1fr); }
+  .bilder figure { grid-column: span 2; }
+  .bilder figure:nth-child(-n + 2) { grid-column: span 3; }
 }
 @media (min-width: 48rem) and (max-width: 61rem) {
   :root { --rand: 12.5rem; --luecke: 2.4rem; }
